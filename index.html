@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>To-do List App</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="icon-192.png">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+
+<style>
+    body {
+        background-color: #f0f7e9;
+        font-family: Arial, sans-serif;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding-top: 50px;
+    }
+
+    h1 {
+        color: #3a2fd5;
+        text-align: center;
+        margin-bottom: 20px;
+    }
+
+    .inputContainer {
+        display: flex;
+        align-items: center;
+        margin-bottom: 10px;
+    }
+
+    #TaskInput {
+        padding: 10px;
+        border-radius: 8px;
+        border: 2px solid #3a2fd5;
+        outline: none;
+        width: 200px;
+        margin-right: 5px;
+    }
+
+    #TaskInput:focus {
+        border-color: #3a2fd5;
+    }
+
+    button {
+        padding: 10px 15px;
+        border: none;
+        border-radius: 8px;
+        background-color: #3a2fd5;
+        color: white;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background-color: #3a2fd5;
+    }
+
+    #TaskList {
+        list-style: none;
+        padding: 0;
+        margin-top: 0;
+        width: 250px;
+    }
+
+    #TaskList li {
+        background-color: #3a2fd5;
+        margin-bottom: 8px;
+        padding: 10px;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: 0.2s;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    #TaskList li:hover {
+        background-color: #3a2fd5;
+    }
+</style>
+
+<h1>My To-Do List</h1>
+
+<div class="inputContainer">
+    <input type="text" id="TaskInput" placeholder="Add a task">
+    <button onclick="addTask()">Add Task</button>
+</div>
+
+<ul id="TaskList">
+</ul>
+
+<script>
+    function addTask() {
+        var taskInput = document.getElementById("TaskInput");
+        var taskList = document.getElementById("TaskList");
+        var taskText = taskInput.value.trim();
+
+        if (taskText !== "") {
+            var listItem = document.createElement("li");
+            listItem.innerHTML = `
+                <span>${taskText}</span>
+            `;
+            taskList.appendChild(listItem);
+            taskInput.value = "";
+        }
+    }
+</script>
+</body>
+</html>
